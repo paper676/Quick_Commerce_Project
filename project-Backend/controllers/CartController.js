@@ -12,3 +12,14 @@ module.exports.updatecart = async (req, res) => {
         res.json({ success: false, message: error.message });
     }
 }
+
+//GetCart items Count : /api/cart/get
+
+module.exports.getCart = async (req,res) =>{
+    try {
+        res.json({ success: true, cartItems: req.user.cartItems || {} });
+    } catch (error) {
+        console.log(error.message);
+        res.json({ success: false, message: error.message });
+    }
+}
